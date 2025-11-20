@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>206实验室学习平台</title>
+    <style>
+        /* --- 基础样式 (CSS) --- */
+        :root {
+            --primary-color: #0056b3; /* 实验室常用的科技蓝 */
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+        }
+        
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* 导航栏 */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            margin-left: 20px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* 头部大图 (Hero Section) */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), #00c6ff);
+            color: white;
+            text-align: center;
+            padding: 4rem 1rem;
+        }
+
+        .hero h1 { margin-bottom: 10px; }
+        .hero p { font-size: 1.1rem; opacity: 0.9; }
+        
+        .btn {
+            display: inline-block;
+            background: white;
+            color: var(--primary-color);
+            padding: 10px 20px;
+            margin-top: 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        /* 内容区块容器 */
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* 卡片样式 */
+        .section-title {
+            text-align: center;
+            border-bottom: 3px solid var(--primary-color);
+            display: inline-block;
+            padding-bottom: 5px;
+            margin-bottom: 30px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .card h3 { color: var(--primary-color); margin-top: 0; }
+        
+        /* 规章制度列表 */
+        ul.rules {
+            list-style-type: none;
+            padding: 0;
+        }
+        ul.rules li {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        ul.rules li:before {
+            content: "⚠️";
+            margin-right: 10px;
+        }
+
+        /* 页脚 */
+        footer {
+            background: #333;
+            color: #fff;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">🧪 206实验室</div>
+            <div class="nav-links">
+                <a href="#resources">学习资源</a>
+                <a href="#notices">最新通知</a>
+                <a href="#rules">实验室守则</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>欢迎来到实验室学习平台</h1>
+        <p>探索 · 创新 · 实践 —— 记录我们的科研学习之路</p>
+        <a href="#resources" class="btn">开始学习</a>
+    </section>
+
+    <div class="container">
+        
+        <div id="resources" style="text-align: center;">
+            <h2 class="section-title">📚 学习资源导航</h2>
+        </div>
+        <div class="card-grid">
+            <div class="card">
+                <h3>新手入门</h3>
+                <p>实验室环境配置指南、服务器连接教程、Linux 基础命令速查。</p>
+            </div>
+            <div class="card">
+                <h3>算法与代码</h3>
+                <p>Python 数据分析、机器学习基础、常用开源项目复现笔记。</p>
+            </div>
+            <div class="card">
+                <h3>论文研读</h3>
+                <p>本周组会论文分享下载、历年经典论文清单及阅读笔记。</p>
+            </div>
+        </div>
+
+        <div id="notices" style="text-align: center; margin-top: 50px;">
+            <h2 class="section-title">📢 最新通知</h2>
+        </div>
+        <div class="card">
+            <p><strong>[2025-11-20] 下周组会时间调整</strong><br>由于场地原因，下周三的组会改到下午 14:00，地点不变，请大家准时参加。</p>
+            <hr style="border:0; border-top:1px solid #eee; margin:10px 0;">
+            <p><strong>[2025-11-18] 新显卡服务器已上线</strong><br>新的 4090 服务器已经配置完毕，申请使用请联系管理员填写申请表。</p>
+        </div>
+
+        <div id="rules" style="text-align: center; margin-top: 50px;">
+            <h2 class="section-title">⚠️ 实验室安全守则</h2>
+        </div>
+        <div class="card">
+            <ul class="rules">
+                <li>最后离开实验室的同学，请务必检查空调、电灯是否关闭。</li>
+                <li>严禁在服务器上运行未经允许的高风险脚本。</li>
+                <li>实验室区域内禁止食用有强烈气味的食物。</li>
+                <li>数据定期备份！数据定期备份！数据定期备份！</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2025 206实验室 | 仅供学习交流使用</p>
+    </footer>
+
+    <script>
+        // --- 简单的交互 (JS) ---
+        // 点击按钮时，平滑滚动到对应区域
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        console.log("实验室网站已启动！");
+    </script>
+
+</body>
+</html>
